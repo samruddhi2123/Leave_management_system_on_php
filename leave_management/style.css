@@ -1,0 +1,218 @@
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+
+    background: linear-gradient(rgba(0,60,150,0.5), rgba(0,60,150,0.5)),
+                url('assets/img/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+.container{
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+label{
+    margin-top: 10px;
+    color: #444;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus, select:focus{
+    border-color: #0077ff;
+}
+
+button{
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #005fdb;
+}
+
+p{
+    margin-top: 20px;
+    text-align: center;
+}
+
+a{
+    color: #0077ff;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td{
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+th{
+    background-color: #f4f4f4;
+}
+
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+/* Semi-transparent blue overlay */
+.home-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 60, 150, 0.5); /* blue overlay */
+    z-index: 1;
+}
+
+/* Center container */
+.home-container {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.2); /* transparent container */
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    color: #fff;
+}
+
+/* Headings */
+.home-container h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.home-container p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.home-buttons .btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    background-color: #0077ff;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.home-buttons .btn:hover {
+    background-color: #005fdb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-container {
+        padding: 30px 20px;
+    }
+    .home-container h1 {
+        font-size: 26px;
+    }
+    .home-container p {
+        font-size: 16px;
+    }
+}/* --- Alert Messages Styling --- */
+.alert-container {
+    position: fixed; /* Stays in place even when scrolling */
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Centers the alert horizontally */
+    z-index: 1000; /* Ensures it's on top of other content */
+    width: 90%;
+    max-width: 400px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: #fff; /* Default text color */
+    opacity: 0; /* Initially hidden */
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.alert-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.alert-container.success {
+    background-color: #28a745; /* Green for success */
+}
+
+.alert-container.error {
+    background-color: #dc3545; /* Red for error */
+}
+
+.alert-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: 15px;
+}
